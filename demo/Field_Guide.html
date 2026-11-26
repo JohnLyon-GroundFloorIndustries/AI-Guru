@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florist workflow field guide | AI Guru by Ground Floor Industries</title>
+<link rel="stylesheet" href="../masters/gfi.css">
+<style>
+  .sheet{max-width:990px}.tools{max-width:990px;gap:1.1rem}.tools a:first-child{margin-right:auto}
+  table{width:100%;border-collapse:collapse;text-align:left;margin:.55rem 0;line-height:1.38}
+  th,td{border-bottom:1px solid var(--line);padding:.45rem .55rem;vertical-align:top}th{font:700 .78rem var(--label);color:var(--teal);background:var(--soft)}td{font-size:.93rem}
+  .scroll{overflow-x:auto}.key+.group{margin-top:.55rem}.group h3{margin:.9rem 0 .25rem}.panel h3{margin-top:0}
+  code{font-family:Consolas,monospace;font-size:.92em;background:var(--soft);padding:.08rem .2rem}
+  .callout{border-left:4px solid var(--gold);padding-left:.85rem;margin:.9rem 0}
+  .links{display:flex;gap:.3rem 1rem;flex-wrap:wrap;list-style:none;padding:0;margin-top:.75rem}.links li{margin-top:0}
+  @media(max-width:620px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{margin-bottom:.6rem}td{border:0;padding:.2rem 0}td:first-child{font-weight:bold;color:var(--teal)}tr{border-bottom:1px solid var(--line)}}
+  @media print{table{font-size:9.5pt}td{font-size:9.5pt}tr{break-inside:avoid}a{color:inherit}.links{display:none}}
+</style></head><body>
+<nav class="tools" aria-label="Guide navigation"><a href="index.html">Open the florist inquiry lab</a><button type="button" onclick="window.print()">Print guide</button></nav>
+<main class="sheet">
+  <header class="mast"><img src="../masters/gfi-horizontal-light.svg" alt="Ground Floor Industries"><p class="identity">AI Guru · Business-owner education</p></header>
+  <p class="kind">Instructor field guide · Synthetic Flora Pacifica case</p><h1>From inquiry to florist review</h1>
+  <p class="deck">Give an owner ten minutes to decide which facts a system can establish, which judgment belongs to the florist, and what to do when the evidence fails.</p>
+  <ul class="links"><li><a href="#live">Run the exercise</a></li><li><a href="#data">Data and access</a></li><li><a href="#role">Role card</a></li><li><a href="#pilot">Pilot operations</a></li><li><a href="#tests">Acceptance results</a></li></ul>
+
+  <section class="group" id="live"><h2>Run the exercise</h2>
+    <p>Extract the full edition. Open <a href="index.html">the lab</a> in a modern browser. The default FP-01 inquiry and all source records are synthetic. The exercise clock stays at 3 May 2027, 16:00 UTC to keep freshness tests repeatable. The event takes place on 12 June 2027.</p>
+    <ol>
+      <li><b>Minute 0–2.</b> Ask what the florist needs to know before quoting. Read the training case, inspect the price sheet, and click <b>Run checks</b>. A calendar entry marked OPEN indicates the date’s status in this exercise. The florist separately confirms crew, inventory, venue constraints and travel.</li>
+      <li><b>Minute 2–4.</b> Recalculate the pre-tax subtotal together. One personal bouquet at $200, four attendants at $80 ($320), twelve table designs at $125 ($1,500), one ceremony installation at $950, and one $350 delivery/setup fee total <b>$3,320</b>. The $2,500 budget leaves an <b>$820 gap</b>. Removing the installation would give <b>$2,370</b>. Ask which element the couple values before offering any change.</li>
+      <li><b>Minute 4–6.</b> Click <b>Load specimen</b> and <b>Check draft</b>. The six facts must match exactly. Have the owner inspect the seventh field, the note, for promises or invented preferences. One person reads the underlying facts aloud. A second person plays the florist.</li>
+      <li><b>Minute 6–8.</b> Check both review boxes, enter training initials, select <b>Discuss scope with customer</b>, and click <b>Record internal review</b>. The record authorizes an internal next step. Run the same revision again to see duplicate handling. To try the $2,370 scope, advance the revision and set ceremony quantity to zero after the simulated customer agrees.</li>
+      <li><b>Minute 8–10.</b> Try FP-03 with a missing event date and FP-06 with an unavailable calendar. Both suppress proposal amounts and identify the next human action. Try FP-09, click <b>Load specimen</b> and <b>Check draft</b>. Correct the changed subtotal against TEST-1 and run the draft check again.</li>
+    </ol>
+    <div class="callout"><b>Teach-back.</b> Ask who owns a budget exception, what changes when a provider retries an inquiry, and why checking six facts can still leave a harmful sentence. A passing answer names the florist, the stable inquiry/revision key, and a manual wording review.</div>
+    <p><b>Optional live model.</b> On a reviewable case, expand <b>Prompt for an optional model</b>, select the text and copy it to an approved chat tool. Paste the returned JSON into the draft box. The prompt requests an internal note from six verified fields. Model calls, charges and vendor access are outside this offline exercise. Record outcomes from authentic model trials separately from the fixed specimen tests.</p>
+  </section>
+
+  <section class="group" id="data"><h2>Data and integration contract</h2>
+    <p>An integration contract defines what two systems exchange, who owns each field, and how a consumer handles missing or unexpected data. Teach the owner to point to one authoritative place for each decision.</p>
+    <div class="scroll"><table><thead><tr><th>Record and accountable person</th><th>Required fields and source rules</th><th>Allowed work and failure path</th></tr></thead><tbody>
+      <tr><td>Inquiry · Intake coordinator</td><td>Stable ID, positive revision, local event date (YYYY-MM-DD), positive USD budget to cents, and whole quantities for personal, attendant, table and ceremony designs. Mark a confirmed zero explicitly. Record a new revision when requirements change.</td><td>Read the inquiry and create one internal work item. Return missing fields for follow-up. Flag incompatible edits to a previously reviewed revision. Retain the latest reviewed revision in the classroom tab.</td></tr>
+      <tr><td>Approved rate sheet · Price owner</td><td>Version TEST-1, approval flag, USD, effective event dates, integer cents per unit, and one fixed delivery/setup fee. The 2027 exercise prices are invented.</td><td>Rules check the price version, unit coverage, currency and effective date before arithmetic. Route expired, missing, unsupported or withdrawn rates to the price owner.</td></tr>
+      <tr><td>Date capacity · Scheduling coordinator</td><td>Calendar source ID CAL-1, checked timestamp in UTC, local event date, and OPEN or BOOKED. The example accepts a snapshot at most 24 hours old. Missing status is unknown.</td><td>Read the calendar for one date. Request a new snapshot for stale, future or unreadable data. A human can check the system of record during an outage and log the evidence.</td></tr>
+      <tr><td>Internal draft · Florist</td><td>Six fixed facts (route, sheet version, date, pre-tax subtotal, budget, gap) and one plain-language note. Rates remain in cents during arithmetic. JSON model payload expresses totals in USD.</td><td>Draft in a separate review queue. The fact checker rejects extra fields, altered values, invalid JSON and missing notes. The florist inspects the prose and confirms design choices.</td></tr>
+      <tr><td>Review decision · Florist</td><td>Inquiry ID and revision, source versions and snapshot time, reviewer, decision and timestamp. This lab’s fixed timestamp is an exercise clock.</td><td>Recheck permission, date and prices at approval in a connected implementation. The classroom reruns the source and request rules. Separate access controls, persistent review history and delivery are production work.</td></tr>
+    </tbody></table></div>
+    <h3>How to connect a real system</h3>
+    <ol>
+      <li>Obtain the owner’s approved field list. Use a redacted input sample and a test environment. Map date formats and time zones, currency, decimal precision, missing values, request keys, revision rules and deletion ownership.</li>
+      <li>Begin with a read-only export or one-record lookup. A scheduled poll reads a batch at intervals. A webhook delivers an event when a record changes. Either delivery method can repeat or arrive out of order. Record the provider event ID and an inquiry/revision key. Require a unique work item for that pair.</li>
+      <li>Use a dedicated identity limited to the intake, relevant schedule fields, approved catalog, and internal draft queue. Keep credentials in a managed secret store. Enforce permissions in the connected application. The model receives the smallest set of checked facts.</li>
+      <li>Stage the draft and evidence. Check the source versions and fresh availability at human approval. In a persistent system, atomically record the decision and key so parallel retries cannot issue duplicate work. Record superseded decisions in an append-only history.</li>
+      <li>Retry temporary failures with a ceiling and increasing delay. An example is three attempts over ten minutes, followed by a human queue. Reconcile unapplied records with the source after recovery. The demo offers a manual retry and uses one browser tab.</li>
+    </ol>
+  </section>
+
+  <section class="group" id="role"><h2>Agent role card</h2>
+    <div class="grid">
+      <div class="panel"><h3>Florist handoff drafter</h3><p><b>Purpose.</b> Draft a short internal note after the deterministic checks have supplied prices and availability.</p><p><b>Owner.</b> Lead florist. The intake coordinator monitors unresolved cases.</p><p><b>Trigger and inputs.</b> A complete inquiry reaches scope or proposal review. Supply exactly the six validated fields in the prompt.</p></div>
+      <div class="panel"><h3>Permission and handoff</h3><p><b>Access.</b> Receive the already-checked facts and return one structured note to the internal queue. The agent has no calendar, mailbox, or payment credentials.</p><p><b>Output.</b> Six unchanged fields and a note for the florist. Human approval covers wording, design commitments and the decision to contact a customer.</p></div>
+      <div class="panel"><h3>Escalation and fallback</h3><p>Route a changed number, extra field, or malformed response to the reviewer. Correct the source or use a standard human-written note. Escalate a discount, material substitution, conflicting source, or endangered service deadline to the lead florist.</p></div>
+      <div class="panel"><h3>Performance and retirement</h3><p>Track eligible drafts accepted after review, median review minutes, factual corrections and business commitments introduced in prose. Retain human-written notes as a control. Pause if a client-facing commitment escapes review or permissions change.</p></div>
+    </div>
+    <p class="group"><b>Split of work.</b> An intake form can fix missing fields. A spreadsheet or fixed rules can total a price sheet. An optional language model can express the checked facts in plain English. An accountable human decides whether the wording and scope represent the business.</p>
+  </section>
+
+  <section class="group" id="pilot"><h2>Operate a small pilot</h2>
+    <p>Choose one inquiry type, one reviewer, one approved price sheet, and a fixed run window. Keep customer-facing work in the existing manual channel. Use the advisor workbook for financial assumptions and the pilot charter for commercial thresholds. The following release checks apply to the technical workflow.</p>
+    <div class="scroll"><table><thead><tr><th>Signal</th><th>How to collect it</th><th>Decision owner and response</th></tr></thead><tbody>
+      <tr><td>Speed and effort</td><td>Use intake-to-reviewed-draft timestamps and active employee minutes separately. Keep baseline, draft review and rework minutes per inquiry. Compare similar complexity and volume.</td><td>Pilot lead reviews weekly. Shorter elapsed time with more owner review can still consume capacity.</td></tr>
+      <tr><td>Output quality</td><td>Count eligible cases, correctly routed cases, wrong facts reaching review, drafts changed after review, and incorrect facts or commitments escaping review. Keep denominators.</td><td>Florist categorizes each miss. Regress the failed example before the next release. Pause for an escaped critical amount, commitment or unauthorized action.</td></tr>
+      <tr><td>Continuity</td><td>Track each unresolved record, work-item age, retry count, source timestamp, catalog version and reviewer. Keep one review owner for every outstanding item.</td><td>Coordinator checks the queue each workday. If a source goes offline, switch to the existing manual process and reconcile by inquiry/revision after restoration.</td></tr>
+    </tbody></table></div>
+    <p><b>Before widening access.</b> Require all critical fixtures to pass, reviewer sign-off, a practiced rollback, tested access restrictions, and observed pilot economics that clear the owner’s gate. An outage disables the drafting step while staff continue manual intake. Archive the configuration and catalog version, and test changes in a copy before release.</p>
+  </section>
+
+  <section class="group" id="tests"><h2>Acceptance evidence</h2>
+    <p>The first-edition deterministic suite passed all <b>30 of 30 checks</b> using the classroom source and fixed exercise clock. Open the lab and select <b>Run acceptance checks</b> to rerun the same code and inspect each expected and observed result.</p>
+    <div class="scroll"><table><thead><tr><th>Check IDs</th><th>What was exercised</th><th>Observed release result</th></tr></thead><tbody>
+      <tr><td>A01–A08</td><td>Canonical amounts, within-budget routing, missing or booked date, unknown date, stale or inaccessible calendar, negative quantity.</td><td>8 passed. Reviewable cases produced the expected route. Holds suppressed amounts.</td></tr>
+      <tr><td>A09–A19</td><td>Quantities, invalid dates, decimal precision, omitted quantities, unusable or ineffective rates, future calendar timestamps, exact-budget equality, and no qualifying scope alternative.</td><td>11 passed. One setup charge applied, and no out-of-budget removal option surfaced.</td></tr>
+      <tr><td>A20–A26</td><td>Altered model price, extra field, malformed JSON, unfounded commitment in prose, unnamed reviewer, wrong decision and source outage before sign-off.</td><td>7 passed. Structured facts can pass while an inappropriate sentence still needs human review. The unsigned wording case did not record a decision.</td></tr>
+      <tr><td>A27–A30</td><td>Repeated decision, changed request under a reused revision, valid new revision with older replay, and recovery after an outage.</td><td>4 passed. Replays left one latest decision. A confirmed new scope entered proposal review at $2,370.</td></tr>
+    </tbody></table></div>
+    <p><b>Rerun from a terminal.</b> In the extracted <code>demo</code> folder, run <code>node acceptance.js</code>. The suite exits with a nonzero status if any assertion fails. Edit the synthetic fixtures and rules in <code>workflow.js</code>, add a failing case in <code>acceptance.js</code>, and rerun before teaching.</p>
+    <p><b>Scope of evidence.</b> These checks exercise source validation, arithmetic, routing, draft validation and review guards on synthetic fixtures. Live model quality, calendar permissions, parallel deliveries, customer response time and measured financial benefit require separate evidence from an authorized pilot.</p>
+  </section>
+  <footer class="folio"><span>AI Guru by Ground Floor Industries</span><span>Florist workflow field guide · First edition</span></footer>
+</main></body></html>

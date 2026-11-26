@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Florist inquiry lab | AI Guru by Ground Floor Industries</title>
+  <link rel="stylesheet" href="../masters/gfi.css">
+  <style>
+    .sheet{max-width:1080px}.tools{max-width:1080px;gap:1.25rem}
+    .tools a{font-size:.88rem;font-weight:700}.tools a:first-child{margin-right:auto}
+    .lab{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.15rem);margin-top:1.6rem;align-items:start}
+    .lab section,.actionbox{min-width:0}.intake,.actionbox{background:var(--soft);padding:clamp(.9rem,2vw,1.3rem);border:1px solid var(--line)}
+    .intake fieldset,.review fieldset{border:0;padding:0;margin:0;min-width:0}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .9rem}
+    label,.pair legend{display:block;font:700 .86rem/1.4 var(--label);color:var(--ink)}
+    .small-title{font:700 .9rem/1.4 var(--label);margin-top:.85rem;margin-bottom:.5rem}
+    input:not([type=checkbox]),select,textarea{display:block;width:100%;max-width:100%;margin-top:.24rem;min-height:2.48rem;padding:.45rem .55rem;border:1px solid #71857d;border-radius:.22rem;color:var(--ink);background:white;font:1rem/1.3 var(--body)}
+    textarea,.mono{font-family:Consolas,monospace;font-size:.9rem}textarea{min-height:8rem;resize:vertical}
+    input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+    select{padding-right:1.3rem}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.8rem}.controls button{min-height:2.45rem}
+    .primary,.primary:hover{background:var(--teal);color:var(--white)}.primary:hover{background:var(--evergreen)}
+    .block{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:1.2rem}
+    .output{border-left:4px solid var(--gold);padding:.25rem 0 .25rem 1rem;background:white}.help{font-size:.84rem;margin:.45rem 0}
+    .readout,.session{padding:.7rem .8rem;background:var(--soft);margin-top:.8rem}
+    .scroll{max-width:100%;overflow:auto}.scroll:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+    table{width:100%;border-collapse:collapse;text-align:left;margin:.45rem 0}
+    th,td{padding:.28rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.78rem;color:var(--teal)}td{font-size:.86rem}
+    .price th:not(:first-child),.price td:not(:first-child){text-align:right;white-space:nowrap}.price th:first-child,.price td:first-child{padding-left:0}
+    .readout dl{display:grid;grid-template-columns:minmax(8rem,1fr) auto;gap:.18rem .4rem}
+    .readout dd{margin:0;text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}.readout dt{margin:0}
+    .tick{display:flex;align-items:baseline;gap:.6rem;font-weight:500;margin:.55rem 0}.tick input{flex:0 0 auto;width:1.08rem;height:1.08rem;align-self:center}
+    details{margin-top:.75rem}summary{cursor:pointer;color:var(--teal);font-weight:bold}
+    pre{font-size:.9rem;line-height:1.45;white-space:pre-wrap;margin:.45rem 0}.result{font-weight:700;color:var(--teal);margin-top:.6rem}
+    [hidden]{display:none!important}.session p{margin-bottom:.3rem}.session ul{max-height:15rem;overflow:auto}
+    @media(max-width:770px){.lab{grid-template-columns:1fr}.tools{gap:.7rem}.intake,.actionbox{padding:.8rem}}
+    @media(max-width:390px){.pair{gap:.55rem}.intake label{font-size:.8rem}}
+    @media print{.lab{display:block}.lab>section{margin:1rem 0}.intake,.review,#suite,.tools{display:none}.actionbox{background:white}.result{color:black}details pre{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="tools" aria-label="Lab navigation"><a href="Field_Guide.html">Instructor field guide</a><a href="#suite">Acceptance checks</a></nav>
+  <main class="sheet">
+    <header class="mast"><img src="../masters/gfi-horizontal-light.svg" alt="Ground Floor Industries"><p class="identity">AI Guru · Business-owner education</p></header>
+    <p class="kind">Flora Pacifica case study · Synthetic data</p>
+    <h1>Florist inquiry lab</h1>
+    <p class="deck">Can this request move to a proposal? Check the date and design against the approved exercise sources, then make the florist’s decision.</p>
+    <noscript><p class="group takeaway">Turn on JavaScript to run this classroom exercise. The instructor field guide includes a manual walk-through.</p></noscript>
+    <div class="lab">
+      <section aria-labelledby="intake-title">
+        <div class="intake">
+          <h2 id="intake-title">Inquiry</h2>
+          <form id="intake" novalidate>
+            <label class="small-title" for="case">Training case</label><select id="case"></select>
+            <p class="help" id="source-status"></p>
+            <details><summary>Inquiry ID and revision</summary><div class="pair">
+              <label>Inquiry ID<input id="id" maxlength="40" autocomplete="off"></label>
+              <label>Revision<input id="revision" type="number" min="1" step="1"></label>
+            </div></details>
+            <div class="pair block">
+              <label>Event date<input id="date" type="date"></label>
+              <label>Budget in USD<input id="budget" type="number" min=".01" step=".01"></label>
+            </div>
+            <fieldset class="group"><legend class="small-title">Requested designs</legend><div class="pair">
+              <label>Personal bouquets<input id="personal" type="number" min="0" max="999" step="1"></label>
+              <label>Attendant bouquets<input id="attendant" type="number" min="0" max="999" step="1"></label>
+              <label>Table designs<input id="tables" type="number" min="0" max="999" step="1"></label>
+              <label>Ceremony installations<input id="ceremony" type="number" min="0" max="999" step="1"></label>
+            </div></fieldset>
+            <div class="controls"><button type="submit" class="primary">Run checks</button></div>
+          </form>
+        </div>
+        <details><summary>Read the exercise price sheet</summary>
+          <div class="scroll"><table><thead><tr><th scope="col">TEST-1 · USD</th><th scope="col">Unit price</th></tr></thead><tbody id="rates"></tbody></table></div>
+          <p class="help">Effective for event dates in calendar year 2027. Each exercise subtotal excludes tax. One delivery and setup fee applies per event.</p>
+        </details>
+      </section>
+      <section aria-labelledby="route-title"><p class="kind">Internal handoff</p><h2 id="route-title">Decision</h2>
+        <div id="decision" class="output group" role="status" aria-live="polite"><p>Run the checks to see who acts next.</p></div>
+        <div id="calculation" hidden>
+          <div class="scroll"><table class="price"><caption class="small-title">Requested scope · USD</caption><thead><tr><th scope="col">Design</th><th scope="col">Qty</th><th scope="col">Unit</th><th scope="col">Amount</th></tr></thead><tbody id="lines"></tbody></table></div>
+          <div class="readout"><dl><dt>Pre-tax subtotal</dt><dd id="subtotal"></dd><dt>Stated budget</dt><dd id="budget-out"></dd><dt>Over budget</dt><dd id="gap"></dd></dl></div>
+          <p id="candidate" class="help"></p><p id="evidence" class="help"></p>
+        </div>
+      </section>
+    </div>
+    <section id="review" class="review block" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Review the internal draft</h2>
+      <p>Load the offline specimen or paste a model response to the prompt below. The specimen is generated by fixed rules. A checked draft still needs the florist’s judgment.</p>
+      <div class="lab">
+        <section><details><summary>Prompt for an optional model</summary><pre id="prompt"></pre>
+          <button type="button" id="select-prompt">Select prompt text</button></details>
+          <label class="small-title" for="draft">Draft JSON</label><textarea id="draft" rows="8" spellcheck="false" placeholder="Load the specimen or paste a response"></textarea>
+          <div class="controls"><button type="button" id="specimen">Load specimen</button><button type="button" id="validate">Check draft</button></div>
+          <p id="draft-result" role="status" class="result"></p>
+        </section>
+        <section class="actionbox">
+          <h3>Florist decision</h3>
+          <label class="tick"><input id="check-facts" type="checkbox">I checked the line items, budget and source dates.</label>
+          <label class="tick"><input id="check-words" type="checkbox">I reviewed the wording, commitments and design implications.</label>
+          <label class="small-title" for="reviewer">Training reviewer initials</label><input id="reviewer" maxlength="20" autocomplete="off" placeholder="e.g. JL">
+          <label class="small-title" for="action">Internal decision</label><select id="action"><option value="">Choose a decision</option><option>Discuss scope with customer</option><option>Prepare proposal for human review</option></select>
+          <div class="controls"><button type="button" class="primary" id="record">Record internal review</button></div>
+          <p class="result" role="status" id="record-result"></p>
+        </section>
+      </div>
+    </section>
+    <section class="session"><h3>Session decisions</h3><p class="help">This simulation keeps decisions in this tab’s memory. Reloading starts a fresh session. It has no connection to client messaging, invoicing, or booking.</p><ul id="log"><li>No internal decisions recorded.</li></ul></section>
+    <section id="suite" class="block"><h2>Acceptance checks</h2><p>Run the same decision and review functions against the classroom cases and edge conditions. Each row reports the observed result.</p>
+      <div class="controls"><button type="button" id="run-tests">Run acceptance checks</button></div><p id="test-status" class="result" role="status"></p><div id="test-detail"></div>
+    </section>
+    <footer class="folio"><span>AI Guru by Ground Floor Industries</span><span>Florist inquiry lab · First edition</span></footer>
+  </main>
+  <script src="workflow.js"></script><script src="acceptance.js"></script><script src="lab.js"></script>
+</body>
+</html>

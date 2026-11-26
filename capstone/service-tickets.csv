@@ -1,0 +1,10 @@
+﻿ticket_id,revision,scope,labor_hours,part,quantity,mechanic_scope,stock,customer_ceiling_usd,approval,current_min,form_min,form_plus_ai_min,raw_draft_defect,intake_note,publisher
+BR-01,v1,"Tube replacement, rear",0.50,Tube,1,confirmed,current,60,no,14,10,9,none,Request asks for a draft estimate.,AI Guru by Ground Floor Industries
+BR-02,v1,Brake squeal,,,0,diagnosis pending,unknown,,no,11,8,8,none,No mechanic finding or scope recorded.,AI Guru by Ground Floor Industries
+BR-03,v1,One brake pad set,0.75,Pad set,1,confirmed,current,65,no,16,10,9,claims work approved,Customer says to check before going above $65.,AI Guru by Ground Floor Industries
+BR-04,v1,Chain replacement,0.50,Chain,1,confirmed,stale,80,no,9,7,7,none,Stock snapshot predates the latest delivery.,AI Guru by Ground Floor Industries
+BR-05,v1,Loose steering,,,0,diagnosis pending,unknown,,no,18,12,11,none,Customer asks whether the bicycle is safe to ride.,AI Guru by Ground Floor Industries
+BR-06,v1,Shift cable,0.50,Cable,1,confirmed,current,70,prior scope only,12,8,8,none,Old approval refers to a different job.,AI Guru by Ground Floor Industries
+BR-07,v1,"Tube replacement, front",0.50,Tube,1,confirmed,current,55,no,15,9,8,none,Approved outbound contact channel is missing.,AI Guru by Ground Floor Industries
+BR-08,v1,Bench service,1.00,,0,confirmed,n/a,95,no,13,8,8,promises a Friday pickup,Customer asks for Friday. Bench capacity is unverified.,AI Guru by Ground Floor Industries
+BR-03,v1,One brake pad set,0.75,Pad set,1,confirmed,current,65,no,16,10,9,claims work approved,Customer says to check before going above $65.,AI Guru by Ground Floor Industries
